@@ -1,0 +1,21 @@
+"""Short import alias for the joint settlement domain."""
+from .joint_settlement import (  # noqa: F401
+    ACTIONS,
+    WRITE_ACTIONS,
+    FEE_PER_ISSUE,
+    configure,
+    normalize_spec,
+    build_settlement,
+    settle,
+    preview,
+    inspect,
+    list_settlements,
+    payments_by_issue,
+    signable_budget,
+    record_advance,
+    list_advances,
+    coverage,
+    analyze_alternatives,
+    enumerate_layouts,
+    pair_coverage,
+)

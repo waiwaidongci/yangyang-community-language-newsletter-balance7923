@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import feeds, handoffs, operations, planning, joint_settlement
 from . import language_balance as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    joint_settlement.configure(db)
 
 
 def stage(db, data):
@@ -49,6 +50,10 @@ ACTIONS = {
     "feed-fact-changes": operations.changes,
     "compare-live-facts": operations.reconcile,
     **rules.ACTIONS,
+    **joint_settlement.ACTIONS,
 }
 
-REPLAY_ACTIONS = set()
+# Payment/settlement writes honour Idempotency-Key so a 16-way retry burst with
+# one key is receipt-deduplicated; the per-issue ledger gives a second layer of
+# idempotency for callers that do not send a key.
+REPLAY_ACTIONS = set(joint_settlement.WRITE_ACTIONS)

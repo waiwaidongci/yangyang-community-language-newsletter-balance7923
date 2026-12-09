@@ -1,0 +1,187 @@
+[
+  {
+    "action": "preview-joint-settlement",
+    "data": {
+      "issue": "joint-demo-swap-preview",
+      "fee": 90,
+      "budget": 90,
+      "societies": ["甲", "乙", "丙"],
+      "columns": ["c1", "c2", "c3"],
+      "required_columns": ["c1", "c2", "c3"],
+      "drafts": [
+        {"id": "A1", "society": "甲", "column": "c1", "role": "primary"},
+        {"id": "C1", "society": "丙", "column": "c1", "role": "substitute"},
+        {"id": "B2", "society": "乙", "column": "c2", "role": "primary"},
+        {"id": "A2", "society": "甲", "column": "c2", "role": "substitute"},
+        {"id": "C3", "society": "丙", "column": "c3", "role": "primary"},
+        {"id": "B3", "society": "乙", "column": "c3", "role": "substitute"}
+      ],
+      "layout": {"c1": "C1", "c2": "B2", "c3": "C3"},
+      "next_issue": "joint-demo-next"
+    },
+    "expect": {
+      "status": "preview",
+      "max_price_gap": 30,
+      "minimum_borrow": 30,
+      "byline": ["丙", "乙"],
+      "substitute_societies": ["丙"]
+    }
+  },
+  {
+    "action": "settle-joint-issue",
+    "data": {
+      "issue": "joint-demo-primary",
+      "fee": 90,
+      "budget": 90,
+      "societies": ["甲", "乙", "丙"],
+      "columns": ["c1", "c2", "c3"],
+      "required_columns": ["c1", "c2", "c3"],
+      "drafts": [
+        {"id": "A1", "society": "甲", "column": "c1", "role": "primary"},
+        {"id": "C1", "society": "丙", "column": "c1", "role": "substitute"},
+        {"id": "B2", "society": "乙", "column": "c2", "role": "primary"},
+        {"id": "A2", "society": "甲", "column": "c2", "role": "substitute"},
+        {"id": "C3", "society": "丙", "column": "c3", "role": "primary"},
+        {"id": "B3", "society": "乙", "column": "c3", "role": "substitute"}
+      ],
+      "layout": {"c1": "A1", "c2": "B2", "c3": "C3"}
+    },
+    "expect": {
+      "status": "settled",
+      "max_price_gap": 30,
+      "minimum_borrow": 0,
+      "byline": ["甲", "乙", "丙"]
+    }
+  },
+  {
+    "action": "joint-issue-payments",
+    "data": {"issue": "joint-demo-primary"},
+    "expect": {
+      "total_actual_paid": 90,
+      "paid": {"甲": 30, "乙": 30, "丙": 30}
+    }
+  },
+  {
+    "action": "settle-joint-issue",
+    "data": {
+      "issue": "joint-demo-swap",
+      "fee": 90,
+      "budget": 90,
+      "societies": ["甲", "乙", "丙"],
+      "columns": ["c1", "c2", "c3"],
+      "required_columns": ["c1", "c2", "c3"],
+      "drafts": [
+        {"id": "A1", "society": "甲", "column": "c1", "role": "primary"},
+        {"id": "C1", "society": "丙", "column": "c1", "role": "substitute"},
+        {"id": "B2", "society": "乙", "column": "c2", "role": "primary"},
+        {"id": "A2", "society": "甲", "column": "c2", "role": "substitute"},
+        {"id": "C3", "society": "丙", "column": "c3", "role": "primary"},
+        {"id": "B3", "society": "乙", "column": "c3", "role": "substitute"}
+      ],
+      "layout": {"c1": "C1", "c2": "B2", "c3": "C3"},
+      "next_issue": "joint-demo-next"
+    },
+    "expect": {
+      "status": "settled",
+      "minimum_borrow": 30,
+      "byline": ["丙", "乙"],
+      "substitute_societies": ["丙"]
+    }
+  },
+  {
+    "action": "joint-issue-payments",
+    "data": {"issue": "joint-demo-swap"},
+    "expect": {
+      "total_actual_paid": 120,
+      "paid": {"甲": 30, "乙": 30, "丙": 60}
+    }
+  },
+  {
+    "action": "joint-signable-budget",
+    "data": {"issue": "joint-demo-next", "budget": 90},
+    "expect": {
+      "budget": 90,
+      "actual_advances": 30,
+      "signable_amount": 60
+    }
+  },
+  {
+    "action": "record-joint-advance",
+    "data": {
+      "advance_id": "joint-demo-manual-1",
+      "issue": "joint-demo-swap",
+      "society": "乙",
+      "amount": 10,
+      "charge_issue": "joint-demo-next",
+      "reason": "财务登记的实际预支"
+    },
+    "expect": {"created": true, "duplicate": false}
+  },
+  {
+    "action": "record-joint-advance",
+    "data": {
+      "advance_id": "joint-demo-manual-1",
+      "issue": "joint-demo-swap",
+      "society": "乙",
+      "amount": 10,
+      "charge_issue": "joint-demo-next",
+      "reason": "财务登记的实际预支"
+    },
+    "expect": {"created": false, "duplicate": true}
+  },
+  {
+    "action": "joint-signable-budget",
+    "data": {"issue": "joint-demo-next", "budget": 90},
+    "expect": {
+      "actual_advances": 40,
+      "signable_amount": 50
+    }
+  },
+  {
+    "action": "inspect-joint-settlement",
+    "data": {"issue": "joint-demo-swap"},
+    "expect": {
+      "issue": "joint-demo-swap",
+      "minimum_borrow": 30,
+      "max_price_gap": 30
+    }
+  },
+  {
+    "action": "inspect-joint-coverage",
+    "data": {
+      "issue": "joint-demo-coverage",
+      "societies": ["甲", "乙", "丙"],
+      "columns": ["c1", "c2", "c3"],
+      "drafts": [
+        {"id": "A1", "society": "甲", "column": "c1", "role": "primary"},
+        {"id": "C1", "society": "丙", "column": "c1", "role": "substitute"},
+        {"id": "B2", "society": "乙", "column": "c2", "role": "primary"},
+        {"id": "A2", "society": "甲", "column": "c2", "role": "substitute"},
+        {"id": "C3", "society": "丙", "column": "c3", "role": "primary"},
+        {"id": "B3", "society": "乙", "column": "c3", "role": "substitute"}
+      ]
+    },
+    "expect": {"feasible_layouts": 8, "max_price_gap": 30}
+  },
+  {
+    "action": "settle-joint-issue",
+    "data": {
+      "issue": "joint-demo-swap",
+      "fee": 90,
+      "budget": 90,
+      "societies": ["甲", "乙", "丙"],
+      "columns": ["c1", "c2", "c3"],
+      "required_columns": ["c1", "c2", "c3"],
+      "drafts": [
+        {"id": "A1", "society": "甲", "column": "c1", "role": "primary"},
+        {"id": "C1", "society": "丙", "column": "c1", "role": "substitute"},
+        {"id": "B2", "society": "乙", "column": "c2", "role": "primary"},
+        {"id": "A2", "society": "甲", "column": "c2", "role": "substitute"},
+        {"id": "C3", "society": "丙", "column": "c3", "role": "primary"},
+        {"id": "B3", "society": "乙", "column": "c3", "role": "substitute"}
+      ],
+      "layout": {"c1": "A1", "c2": "B2", "c3": "C3"}
+    },
+    "error": 409
+  }
+]

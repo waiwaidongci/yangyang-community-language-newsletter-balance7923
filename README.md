@@ -47,9 +47,10 @@ service/             业务服务包
     language_balance.py Balance language coverage, deadlines and available reading space for the next issue.
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
+    joint_settlement.py  三社六稿联刊的署名核验、按稿分成、另刊价差/下期借款两笔数与付款预支台账.
     workflow.py        Bind the online feed, facts, planning and review operations.
-tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
-fixtures/            演示步骤及可复用业务示例输入
+tests/               领域规则、持久化、HTTP 与 CLI 的回归测试（含联刊结算并发契约）
+fixtures/            演示步骤及可复用业务示例输入（含 joint-settlement-demo.json）
 docs/                API、运维与业务操作步骤
 examples/            可执行的 HTTP 请求样例
 Dockerfile           Python 3.11.2 slim 镜像构建
@@ -63,4 +64,5 @@ Makefile             test、demo 和 run 快捷命令
 
 - [HTTP 接口](docs/API.md)与[HTTP 示例请求](examples/actions.http)
 - [端到端演示](docs/SCENARIO.md)
+- [联刊结算业务与演示](docs/JOINT_SETTLEMENT.md)（`python3 -m service --db state/joint-demo.sqlite3 demo --scenario fixtures/joint-settlement-demo.json`）
 - [备份与恢复](docs/OPERATIONS.md)
