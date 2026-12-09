@@ -1,0 +1,158 @@
+@base = http://127.0.0.1:19809
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-community-news
+Content-Type: application/json
+
+{
+  "feed": "morning-feed",
+  "rows": [
+    {
+      "id": "bus-change",
+      "topic": "transit",
+      "priority": 8,
+      "deadline": 1796687200,
+      "urgent": true,
+      "editions": [
+        {
+          "language": "es",
+          "words": 35,
+          "cleared": true,
+          "reference": "draft-es"
+        },
+        {
+          "language": "en",
+          "words": 30,
+          "cleared": true,
+          "reference": "draft-en"
+        }
+      ]
+    },
+    {
+      "id": "hall-reopen",
+      "topic": "services",
+      "priority": 8,
+      "deadline": 1796687200,
+      "urgent": false,
+      "editions": [
+        {
+          "language": "so",
+          "words": 32,
+          "cleared": true,
+          "reference": "draft-so"
+        },
+        {
+          "language": "en",
+          "words": 29,
+          "cleared": false,
+          "reference": "draft-en"
+        }
+      ]
+    },
+    {
+      "id": "old-sign",
+      "topic": "transit",
+      "priority": 8,
+      "deadline": 1796680300,
+      "urgent": false,
+      "editions": [
+        {
+          "language": "en",
+          "words": 8,
+          "cleared": true,
+          "reference": "draft-en"
+        }
+      ]
+    },
+    {
+      "id": "double-es",
+      "topic": "transit",
+      "priority": 8,
+      "deadline": 1796687200,
+      "urgent": false,
+      "editions": [
+        {
+          "language": "es",
+          "words": 30,
+          "cleared": true,
+          "reference": "draft-es"
+        },
+        {
+          "language": "ES",
+          "words": 30,
+          "cleared": true,
+          "reference": "draft-ES"
+        }
+      ]
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-newsletter-input
+Content-Type: application/json
+
+{
+  "feed": "morning-feed",
+  "expected_version": 0,
+  "reason": "发布当日整理过的来源目录"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/record-translation-clearance
+Content-Type: application/json
+
+{
+  "fact_id": "verified-1",
+  "subject": "hall-reopen",
+  "recorded_at": 1796679988,
+  "effective_at": 1796679988,
+  "state": {
+    "verified_languages": [
+      "so"
+    ],
+    "withdrawn": false
+  },
+  "expected_event": 0
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/balance-newsletter-editions
+Content-Type: application/json
+
+{
+  "plan_id": "first-match",
+  "known_at": 1796680000,
+  "start_at": 1796680600,
+  "end_at": 1796682400,
+  "languages": [
+    "en",
+    "es",
+    "so"
+  ],
+  "space": 80,
+  "required_topics": [
+    "transit",
+    "services"
+  ],
+  "previous_coverage": {
+    "en": 12,
+    "es": 2,
+    "so": 0
+  },
+  "issue": "december-round"
+}

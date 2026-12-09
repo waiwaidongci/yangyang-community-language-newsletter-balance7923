@@ -1,0 +1,83 @@
+{
+  "feed": "morning-feed",
+  "rows": [
+    {
+      "id": "bus-change",
+      "topic": "transit",
+      "priority": 8,
+      "deadline": 1796687200,
+      "urgent": true,
+      "editions": [
+        {
+          "language": "es",
+          "words": 35,
+          "cleared": true,
+          "reference": "draft-es"
+        },
+        {
+          "language": "en",
+          "words": 30,
+          "cleared": true,
+          "reference": "draft-en"
+        }
+      ]
+    },
+    {
+      "id": "hall-reopen",
+      "topic": "services",
+      "priority": 8,
+      "deadline": 1796687200,
+      "urgent": false,
+      "editions": [
+        {
+          "language": "so",
+          "words": 32,
+          "cleared": true,
+          "reference": "draft-so"
+        },
+        {
+          "language": "en",
+          "words": 29,
+          "cleared": false,
+          "reference": "draft-en"
+        }
+      ]
+    },
+    {
+      "id": "old-sign",
+      "topic": "transit",
+      "priority": 8,
+      "deadline": 1796680300,
+      "urgent": false,
+      "editions": [
+        {
+          "language": "en",
+          "words": 8,
+          "cleared": true,
+          "reference": "draft-en"
+        }
+      ]
+    },
+    {
+      "id": "double-es",
+      "topic": "transit",
+      "priority": 8,
+      "deadline": 1796687200,
+      "urgent": false,
+      "editions": [
+        {
+          "language": "es",
+          "words": 30,
+          "cleared": true,
+          "reference": "draft-es"
+        },
+        {
+          "language": "ES",
+          "words": 30,
+          "cleared": true,
+          "reference": "draft-ES"
+        }
+      ]
+    }
+  ]
+}

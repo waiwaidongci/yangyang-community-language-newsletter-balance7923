@@ -1,0 +1,322 @@
+[
+  {
+    "action": "stage-community-news",
+    "data": {
+      "feed": "morning-feed",
+      "rows": [
+        {
+          "id": "bus-change",
+          "topic": "transit",
+          "priority": 8,
+          "deadline": 1796687200,
+          "urgent": true,
+          "editions": [
+            {
+              "language": "es",
+              "words": 35,
+              "cleared": true,
+              "reference": "draft-es"
+            },
+            {
+              "language": "en",
+              "words": 30,
+              "cleared": true,
+              "reference": "draft-en"
+            }
+          ]
+        },
+        {
+          "id": "hall-reopen",
+          "topic": "services",
+          "priority": 8,
+          "deadline": 1796687200,
+          "urgent": false,
+          "editions": [
+            {
+              "language": "so",
+              "words": 32,
+              "cleared": true,
+              "reference": "draft-so"
+            },
+            {
+              "language": "en",
+              "words": 29,
+              "cleared": false,
+              "reference": "draft-en"
+            }
+          ]
+        },
+        {
+          "id": "old-sign",
+          "topic": "transit",
+          "priority": 8,
+          "deadline": 1796680300,
+          "urgent": false,
+          "editions": [
+            {
+              "language": "en",
+              "words": 8,
+              "cleared": true,
+              "reference": "draft-en"
+            }
+          ]
+        },
+        {
+          "id": "double-es",
+          "topic": "transit",
+          "priority": 8,
+          "deadline": 1796687200,
+          "urgent": false,
+          "editions": [
+            {
+              "language": "es",
+              "words": 30,
+              "cleared": true,
+              "reference": "draft-es"
+            },
+            {
+              "language": "ES",
+              "words": 30,
+              "cleared": true,
+              "reference": "draft-ES"
+            }
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 3
+    }
+  },
+  {
+    "action": "publish-newsletter-input",
+    "data": {
+      "feed": "morning-feed",
+      "expected_version": 0,
+      "reason": "发布当日整理过的来源目录"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "record-translation-clearance",
+    "data": {
+      "fact_id": "verified-1",
+      "subject": "hall-reopen",
+      "recorded_at": 1796679988,
+      "effective_at": 1796679988,
+      "state": {
+        "verified_languages": [
+          "so"
+        ],
+        "withdrawn": false
+      },
+      "expected_event": 0
+    },
+    "expect": {
+      "event": 1
+    }
+  },
+  {
+    "action": "balance-newsletter-editions",
+    "data": {
+      "plan_id": "first-match",
+      "known_at": 1796680000,
+      "start_at": 1796680600,
+      "end_at": 1796682400,
+      "languages": [
+        "en",
+        "es",
+        "so"
+      ],
+      "space": 80,
+      "required_topics": [
+        "transit",
+        "services"
+      ],
+      "previous_coverage": {
+        "en": 12,
+        "es": 2,
+        "so": 0
+      },
+      "issue": "december-round"
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 1
+    }
+  },
+  {
+    "action": "open-newsletter-layout",
+    "data": {
+      "plan_id": "first-match",
+      "option_id": "bus-change:es+hall-reopen:so",
+      "handoff": "first-review",
+      "actor": "op-lin",
+      "at": 1796680008
+    },
+    "expect": {
+      "state": "review",
+      "sequence": 1
+    }
+  },
+  {
+    "action": "record-translation-clearance",
+    "data": {
+      "fact_id": "changed-2",
+      "subject": "hall-reopen",
+      "recorded_at": 1796680020,
+      "effective_at": 1796680020,
+      "state": {
+        "verified_languages": [],
+        "withdrawn": true
+      },
+      "expected_event": 1
+    },
+    "expect": {
+      "event": 2
+    }
+  },
+  {
+    "action": "recheck-proposal",
+    "data": {
+      "plan_id": "first-match",
+      "option_id": "bus-change:es+hall-reopen:so",
+      "known_at": 1796680023
+    },
+    "expect": {
+      "validity": "no_longer_recommended"
+    }
+  },
+  {
+    "action": "review-newsletter-layout",
+    "data": {
+      "handoff": "first-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680025,
+      "note": "复核本地状态和候选承诺"
+    },
+    "error": 409
+  },
+  {
+    "action": "balance-newsletter-editions",
+    "data": {
+      "plan_id": "blocked-match",
+      "known_at": 1796680026,
+      "start_at": 1796680600,
+      "end_at": 1796682400,
+      "languages": [
+        "en",
+        "es",
+        "so"
+      ],
+      "space": 80,
+      "required_topics": [
+        "transit",
+        "services"
+      ],
+      "previous_coverage": {
+        "en": 12,
+        "es": 2,
+        "so": 0
+      },
+      "issue": "december-round"
+    },
+    "expect": {
+      "status": "no_match"
+    }
+  },
+  {
+    "action": "record-translation-clearance",
+    "data": {
+      "fact_id": "restored-3",
+      "subject": "hall-reopen",
+      "recorded_at": 1796680045,
+      "effective_at": 1796680045,
+      "state": {
+        "verified_languages": [
+          "so"
+        ],
+        "withdrawn": false
+      },
+      "expected_event": 2
+    },
+    "expect": {
+      "event": 3
+    }
+  },
+  {
+    "action": "balance-newsletter-editions",
+    "data": {
+      "plan_id": "fresh-match",
+      "known_at": 1796680050,
+      "start_at": 1796680600,
+      "end_at": 1796682400,
+      "languages": [
+        "en",
+        "es",
+        "so"
+      ],
+      "space": 80,
+      "required_topics": [
+        "transit",
+        "services"
+      ],
+      "previous_coverage": {
+        "en": 12,
+        "es": 2,
+        "so": 0
+      },
+      "issue": "december-round"
+    },
+    "expect": {
+      "status": "recommendations"
+    }
+  },
+  {
+    "action": "open-newsletter-layout",
+    "data": {
+      "plan_id": "fresh-match",
+      "option_id": "bus-change:es+hall-reopen:so",
+      "handoff": "fresh-review",
+      "actor": "op-lin",
+      "at": 1796680051
+    },
+    "expect": {
+      "state": "review"
+    }
+  },
+  {
+    "action": "review-newsletter-layout",
+    "data": {
+      "handoff": "fresh-review",
+      "expected_sequence": 1,
+      "action": "approve",
+      "actor": "op-mira",
+      "at": 1796680052,
+      "note": "复核本地状态和候选承诺"
+    },
+    "expect": {
+      "state": "approved",
+      "sequence": 2
+    }
+  },
+  {
+    "action": "review-newsletter-layout",
+    "data": {
+      "handoff": "fresh-review",
+      "expected_sequence": 2,
+      "action": "complete",
+      "actor": "op-mira",
+      "at": 1796682400,
+      "note": "核对交接结果，完结本单"
+    },
+    "expect": {
+      "state": "completed",
+      "sequence": 3
+    }
+  }
+]
